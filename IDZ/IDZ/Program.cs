@@ -35,3 +35,13 @@ class HTMLLoader : ILoader
     }
 }
 
+class TXTLoader : ILoader
+{
+    public string Load(string path)
+    {
+        return File.ReadAllText(path);
+    }
+}
+
+
+
