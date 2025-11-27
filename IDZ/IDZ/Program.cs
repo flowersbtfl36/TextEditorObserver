@@ -61,5 +61,14 @@ class HTMLSaver : ISaver
 }
 
 
+class TXTSaver : ISaver
+{
+    public void Save(string path, string content)
+    {
+        File.WriteAllText(path, content);
+    }
+}
+
+
 
 
