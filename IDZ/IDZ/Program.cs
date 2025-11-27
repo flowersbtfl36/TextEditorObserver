@@ -86,3 +86,12 @@ class HTMLFactory : IFileFactory
 }
 
 
+class TXTFactory : IFileFactory
+{
+    public ILoader CreateLoader() => new TXTLoader();
+    public ILoader CreateSaver() => new TXTSaver();
+}
+
+
+
+
