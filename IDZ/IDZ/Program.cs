@@ -52,4 +52,14 @@ class BINLoader : ILoader
     }
 }
 
+class HTMLSaver : ISaver
+{
+    public void Save(string path, string content)
+    {
+        File.WriteAllText(path, content);
+    }
+}
+
+
+
 
