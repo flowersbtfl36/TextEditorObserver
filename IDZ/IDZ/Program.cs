@@ -99,3 +99,18 @@ class BINFactory : IFileFactory
 }
 
 
+class FileFactoryProducer
+{
+    public static IFileFactory GetFactory(string path)
+    {
+        string ext = Path.GetExtension(path).ToLower();
+
+        return ext switch
+        {
+            ".html" => new HTMLFactory(),
+            ".txt" => new TXTFactory(),
+            ".bin" => new BINFactory(),
+            _ => throw new NotSupportedException("Unsupported file format: " +ext) //_ default case;
+        };
+    }
+}
