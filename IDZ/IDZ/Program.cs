@@ -89,9 +89,13 @@ class HTMLFactory : IFileFactory
 class TXTFactory : IFileFactory
 {
     public ILoader CreateLoader() => new TXTLoader();
-    public ILoader CreateSaver() => new TXTSaver();
+    public ISaver CreateSaver() => new TXTSaver();
 }
 
-
+class BINFactory : IFileFactory
+{
+    public ILoader CreateLoader() => new BINLoader();
+    public ISaver CreateSaver() => new BINSaver();
+}
 
 
