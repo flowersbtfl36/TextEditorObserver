@@ -79,6 +79,10 @@ class BINSaver : ISaver
 }
 
 
-
+class HTMLFactory : IFileFactory
+{
+    public ILoader CreateLoader() => new HTMLLoader();
+    public ISaver CreateSaver() => new HTMLSaver();
+}
 
 
