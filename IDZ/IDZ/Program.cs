@@ -3,8 +3,35 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
-interface ILoader
-{
+interface ILoader{
     string Load(string path);
+}
+
+interface ISaver
+{
+    void Save(string path, string content);
+
+}
+
+interface IFileFactory
+{
+    ILoader CreateLoader();
+    ISaver CreateSaver();
+}
+
+class HTMLLoader : ILoader
+{
+    public string Load(string path)
+    {
+        string text = File.ReadAllText(path);
+        text = Regex.Replace(text, "<(?!p|br).*?>", "");
+        //НЕ <p> або <br> - замінити на порожнє місце
+
+        text = text.Replace("<p>", "\n");
+        text = text.Replace("<br>", "\n"); //на н п та бр
+
+        return text.Trim();
+        //підрізаємо
+    }
 }
 
