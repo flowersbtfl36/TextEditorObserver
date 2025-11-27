@@ -69,6 +69,16 @@ class TXTSaver : ISaver
     }
 }
 
+class BINSaver : ISaver
+{
+    public void Save(string path, string content)
+    {
+        byte[] data = Encoding.UTF8.GetBytes(content);
+        File.WriteAllBytes(path, data);
+    }
+}
+
+
 
 
 
