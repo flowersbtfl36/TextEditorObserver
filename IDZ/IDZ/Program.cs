@@ -128,5 +128,16 @@ class Program
         ILoader loader = factory.CreateLoader();    
         ISaver saver = factory.CreateSaver();
 
+        string content = loader.Load(path);
+        Console.WriteLine(content);
+
+        string newPath = Path.Combine(
+            Path.GetDirectoryName(path)!,
+            Path.GetFileNameWithoutExtension(path) + "_copy" + Path.GetExtension(path)
+            );
+
+        saver.Save(newPath, content);
+
+        Console.WriteLine("Saved edited copy to: " + newPath);
     }
 }
