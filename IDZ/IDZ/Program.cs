@@ -114,3 +114,19 @@ class FileFactoryProducer
         };
     }
 }
+
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Please, enter file path! : ");
+        string path = Console.ReadLine();
+        
+        IFileFactory factory = FileFactoryProducer.GetFactory(path);
+        
+        ILoader loader = factory.CreateLoader();    
+        ISaver saver = factory.CreateSaver();
+
+    }
+}
