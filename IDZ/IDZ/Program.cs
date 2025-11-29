@@ -9,6 +9,12 @@ interface IObserver
     void Update(string message);
 }
 
+interface IObservable
+{
+    void Register(IObserver observer);
+    void Unregister(IObserver observer);
+    void Notify(string message);
+}
 interface ILoader{
     string Load(string path);
 }
