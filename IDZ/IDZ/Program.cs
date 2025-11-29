@@ -12,7 +12,7 @@ interface IObserver
 interface IObservable
 {
     void Register(IObserver observer);
-    void Unregister(IObserver observer);
+    void UnRegister(IObserver observer);
     void Notify(string message);
 }
 
@@ -24,6 +24,23 @@ class FileObserver : IObserver
     }
 }
 
+
+class TextEditor: IObservable
+{
+    private List<IObserver> observers = new List<IObserver>();
+    public string Content { get; set; } = "";
+
+    public void Register(IObserver observer) => observers.Add(observer);
+    public void UnRegister(IObserver observer) => observers.Remove(observer);
+
+    public void Notify(string message)
+    {
+        foreach (var obs in observers)
+        {
+            obs.Update(message);
+        }
+    }
+}
 
 
 interface ILoader{
