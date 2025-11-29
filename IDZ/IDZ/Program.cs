@@ -15,6 +15,17 @@ interface IObservable
     void Unregister(IObserver observer);
     void Notify(string message);
 }
+
+class FileObserver : IObserver
+{
+    public void Update(string message)
+    {
+        Console.WriteLine("НОВЕ СПОВІЩЕННЯ: " + message);
+    }
+}
+
+
+
 interface ILoader{
     string Load(string path);
 }
