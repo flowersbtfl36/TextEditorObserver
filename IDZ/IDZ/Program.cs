@@ -58,6 +58,12 @@ class TextEditor: IObservable
             }
         }
     }
+
+    public void Save(ISaver saver, string path)
+    {
+        saver.Save(path, Content);
+        Notify($"Дані у файлі: {path} оновлено."); 
+    }
 }
 
 
