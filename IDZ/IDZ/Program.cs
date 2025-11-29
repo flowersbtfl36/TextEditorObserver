@@ -40,6 +40,24 @@ class TextEditor: IObservable
             obs.Update(message);
         }
     }
+
+    public void Append(string text)
+    {
+        Content += text + "\n";
+
+        //Розбиваємо текст на частини, пусті частини не враховуємо
+        string[] parts = text.Split(new char[] { ' ', ',', '.', ';', ':', '!', '?' },
+            StringSplitOptions.RemoveEmptyEntries);
+
+
+        foreach (var p in parts)
+        {
+            if(double.TryParse(p, out double number))
+            {
+                Notify($"Введено нове ДІЙСНЕ число: {number}");
+            }
+        }
+    }
 }
 
 
