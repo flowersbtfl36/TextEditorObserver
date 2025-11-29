@@ -3,6 +3,12 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
+
+interface IObserver
+{
+    void Update(string message);
+}
+
 interface ILoader{
     string Load(string path);
 }
@@ -139,5 +145,5 @@ class Program
         saver.Save(newPath, content);
 
         Console.WriteLine("Saved edited copy to: " + newPath);
-    }
+    }   
 }
