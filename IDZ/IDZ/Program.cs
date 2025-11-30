@@ -186,22 +186,43 @@ class Program
     {
         Console.WriteLine("Please, enter file path! : ");
         string path = Console.ReadLine();
-        
+
+        //factory
         IFileFactory factory = FileFactoryProducer.GetFactory(path);
-        
+
         ILoader loader = factory.CreateLoader();    
         ISaver saver = factory.CreateSaver();
 
-        string content = loader.Load(path);
-        Console.WriteLine(content);
+        //observer and editor
+        TextEditor editor = new TextEditor();
+        editor.Register(new FileObserver());
 
-        string newPath = Path.Combine(
+        //file load
+        string initial = loader.Load(path);
+        editor.Append(initial);
+        Console.WriteLine("\n___ LOADED CONTENT: ___");
+        Console.WriteLine(initial);
+
+
+        Console.WriteLine("\nEnter text to append. Type SAVE to save and exit!");
+
+        while (true)
+        {
+            string input = Console.ReadLine();
+
+            if (input.Trim().ToUpper() == "SAVE")
+                break;
+
+            editor.Append(input);
+        }
+
+        string savePath = Path.Combine(
             Path.GetDirectoryName(path)!,
-            Path.GetFileNameWithoutExtension(path) + "_copy" + Path.GetExtension(path)
-            );
+            Path.GetFileNameWithoutExtension(path) + "_copy" + Path.GetExtension(path));
+   
+        editor.Save(saver, savePath);
 
-        saver.Save(newPath, content);
-
-        Console.WriteLine("Saved edited copy to: " + newPath);
+        Console.WriteLine("Saved to" + savePath);
+    
     }   
 }
